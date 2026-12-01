@@ -10,11 +10,13 @@ cd "$ROOT"
 
 mkdir -p build
 cd build
-# Stated, not inherited from Qt's mkspec, so the IDE, compiler and solvers share
-# one floor.
+# Stated, not inherited from Qt's mkspec. It is the floor of the bundled
+# compiler (13.3, whose libc++ has std::to_chars for floating point), which is
+# above that of Qt and the solvers, and it becomes the app's
+# LSMinimumSystemVersion (see mznide-*.plist).
 qmake -makefile "CONFIG+=bundled" \
   "PREFIX=/usr" \
-  "QMAKE_MACOSX_DEPLOYMENT_TARGET=12.0" \
+  "QMAKE_MACOSX_DEPLOYMENT_TARGET=13.3" \
   "DEFINES+=MINIZINC_IDE_BUILD=\\\\\\\"\"${BUILD_REF:-0}\\\\\\\"\"" \
   "$ROOT/MiniZincIDE/MiniZincIDE.pro"
 "${MAKE:-make}" -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)"
