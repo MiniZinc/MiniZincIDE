@@ -159,7 +159,7 @@ public:
 
 class TextLayoutLock {
 public:
-    explicit TextLayoutLock(OutputWidget* o, bool scroll = true);
+    explicit TextLayoutLock(OutputWidget* o, bool scroll = true, bool expandCurrent = true);
     ~TextLayoutLock();
 private:
     bool _scroll;

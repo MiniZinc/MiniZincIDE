@@ -1143,8 +1143,11 @@ void MainWindow::compile(const SolverConfiguration& sc, const QString& model, co
         });
 
         connect(proc, &MznProcess::success, [=] (bool cancelled) {
-            profileCompiledFzn(*timing, *paths);
+            if (!cancelled) {
+                profileCompiledFzn(*timing, *paths);
+            }
             procFinished(0, proc->elapsedTime());
+            ui->outputWidget->endExecution(0, proc->elapsedTime());
         });
         connect(proc, &MznProcess::finished, [=] () {
             delete timing;
