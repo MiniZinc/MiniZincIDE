@@ -584,7 +584,7 @@ void OutputWidget::onAnchorClicked(const QUrl& link)
 }
 
 void OutputWidget::onClickTable(QTextTable* table) {
-    TextLayoutLock lock(this, false);
+    TextLayoutLock lock(this, false, false);
     auto tableFormat = table->format();
     if (tableFormat.hasProperty(Property::ToggleFrame)) {
         auto tableCursor = table->lastCursorPosition();
@@ -596,7 +596,7 @@ void OutputWidget::onClickTable(QTextTable* table) {
 
 void OutputWidget::toggleFrameVisibility(QTextFrame* frame)
 {
-    TextLayoutLock lock(this, false);
+    TextLayoutLock lock(this, false, false);
     auto frameFormat = frame->frameFormat();
     auto visible = !frameFormat.property(Property::Expanded).toBool();
     frameFormat.setProperty(Property::Expanded, visible);
@@ -915,8 +915,8 @@ bool OutputWidget::isFrameVisible(QTextFrame* frame)
     return true;
 }
 
-TextLayoutLock::TextLayoutLock(OutputWidget* o, bool scroll) : _o(o), _scroll(scroll) {
-    if (_o->_frame != _o->ui->textBrowser->document()->rootFrame()) {
+TextLayoutLock::TextLayoutLock(OutputWidget* o, bool scroll, bool expandCurrent) : _o(o), _scroll(scroll) {
+    if (expandCurrent && _o->_frame != _o->ui->textBrowser->document()->rootFrame()) {
         auto frameVisible = _o->isFrameVisible(_o->_frame);
         if (!frameVisible) {
             _o->toggleFrameVisibility(_o->_frame);
